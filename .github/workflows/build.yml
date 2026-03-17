@@ -1,0 +1,33 @@
+name: Build Pyture EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        pip install PySide6 pyinstaller
+
+    - name: Build with PyInstaller
+      run: |
+        # icon.ico 파일이 저장소 루트에 있어야 합니다.
+        pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" Pyture.py
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Pyture-Windows-EXE
+        path: dist/Pyture.exe
