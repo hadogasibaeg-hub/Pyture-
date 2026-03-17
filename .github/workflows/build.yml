@@ -24,7 +24,7 @@ jobs:
     - name: Build with PyInstaller
       run: |
         # icon.ico 파일이 저장소 루트에 있어야 합니다.
-        pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" Pyture.py
+        pyinstaller --noconfirm --onefile --windowed --icon="image_0.ico" Pyture.py
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
